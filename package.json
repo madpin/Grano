@@ -15,7 +15,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:studio": "drizzle-kit studio",
     "test:db": "RUN_DB_TESTS=1 vitest run src/server",
-    "user:password": "tsx scripts/set-password.ts"
+    "user:password": "tsx scripts/set-password.ts",
+    "tutorial:screenshots": "tsx scripts/tutorial-screenshots.ts"
   },
   "dependencies": {
     "@vercel/functions": "^4.0.8",
@@ -41,6 +42,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
     "typescript": "^5",

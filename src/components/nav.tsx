@@ -7,8 +7,10 @@ import {
   Boxes,
   ClipboardList,
   Cog,
+  DatabaseBackup,
   FlaskConical,
   Gauge,
+  GraduationCap,
   Layers,
   Leaf,
   PackagePlus,
@@ -27,6 +29,8 @@ const items = [
   { href: "/simulador", label: "Simulador", icon: FlaskConical },
   { href: "/esg", label: "ESG", icon: Leaf },
   { href: "/config", label: "Configurações", icon: Cog },
+  { href: "/backup", label: "Backup", icon: DatabaseBackup },
+  { href: "/tutorial", label: "Tutorial", icon: GraduationCap },
 ];
 
 export function Nav({ onNavigate }: { onNavigate?: () => void }) {

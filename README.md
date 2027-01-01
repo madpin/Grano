@@ -13,6 +13,8 @@ orientada a lançamentos. Veja a visão de produto em [`visao.md`](./visao.md).
 | Simulador em tempo real (capacidade máxima + gargalo, simulação de coleção com reserva virtual) | `/simulador` |
 | Rastreabilidade ESG (por fornecedor, cliente, coleção; exportação CSV) | `/esg` |
 | Parâmetros (cores, granulometrias, formatos, fornecedores, usuários) | `/config` |
+| Backup versionado (exportar `.json.gz` / restaurar, somente administradores) | `/backup` |
+| Tutorial ilustrado de cada processo e do que acontece no sistema | `/tutorial` |
 
 ### Regras de estoque
 
@@ -52,6 +54,25 @@ pnpm lint && pnpm typecheck && pnpm build
 ### Alterando o schema
 
 Edite `src/db/schema.ts`, depois `pnpm db:generate --name <descricao>` e `pnpm db:migrate`.
+Em seguida atualize `BACKUP_SCHEMA` em `src/lib/backup-format.ts` para a nova tag e, se a mudança alterar
+colunas, adicione um passo em `SCHEMA_UPGRADES` para que backups antigos continuem restauráveis
+(o teste `backup-format.test.ts` falha até isso ser feito).
+
+### Backup
+
+`/backup` (administradores) exporta todos os dados de domínio em um envelope JSON versionado
+(`format`, `formatVersion`, `schema` = última migração, `app`, `exportedAt`, `counts`, `tables`) e restaura um
+arquivo substituindo tudo em uma única transação, preservando IDs e sequências. Usuários, sessões e senhas não
+entram no backup; autores (`created_by`) inexistentes no destino ficam em branco. API: `GET /api/backup`
+(`?format=json` para JSON legível) e `POST /api/backup` (corpo gzip ou JSON, cabeçalho `x-grano-confirm: RESTAURAR`).
+No Vercel, o corpo de requisição/resposta de funções é limitado a 4,5 MB (o arquivo já vai comprimido, o que
+comporta dezenas de MB de JSON); se o razão crescer além disso, será preciso um export por script/armazenamento externo.
+
+### Screenshots do tutorial
+
+As imagens de `src/app/(app)/tutorial/shots/` são geradas por `scripts/tutorial-screenshots.ts` a partir de um
+banco de demonstração separado (`grano_tutorial`) — veja o cabeçalho do script para os comandos. O passo
+`--prepare` só roda em bancos cujo nome termina em `_tutorial`.
 
 ## Deploy (Vercel + Neon)
 

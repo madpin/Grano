@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { GraduationCap } from "lucide-react";
 import { db } from "@/db";
 import { AutoRefresh } from "@/components/auto-refresh";
-import { Badge, Card, CardHeader, EmptyState, PageHeader, PageSkeleton, Stat, Table, Td, Th } from "@/components/ui";
+import { Badge, buttonClass, Card, CardHeader, EmptyState, PageHeader, PageSkeleton, Stat, Table, Td, Th } from "@/components/ui";
 import { maxCapacity } from "@/lib/domain/production";
 import { fmtInt, fmtKg } from "@/lib/format";
 import { opStatusLabel, opStatusTone } from "@/lib/labels";
@@ -15,7 +16,15 @@ import { availableForSimulation, getStockSnapshot } from "@/server/stock";
 export default function Page() {
   return (
     <>
-      <PageHeader title="Painel" description="Visão geral do estoque, produção e impacto." />
+      <PageHeader
+        title="Painel"
+        description="Visão geral do estoque, produção e impacto."
+        actions={
+          <Link href="/tutorial" className={buttonClass("secondary")}>
+            <GraduationCap className="size-4" /> Tutorial: como usar o Grano
+          </Link>
+        }
+      />
       <Suspense fallback={<PageSkeleton />}>
         <Content />
       </Suspense>
