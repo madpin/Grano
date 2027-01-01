@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ActionForm } from "@/components/action-form";
 import { Button, Field, Input, Select } from "@/components/ui";
-import { fmtKg, kgToG } from "@/lib/format";
+import { fmtKg, kgToG, todayLocal } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { ActionResult } from "@/server/action";
 
@@ -19,7 +19,7 @@ export function GrindingForm({
   const [colorId, setColorId] = useState("");
   const [input, setInput] = useState("");
   const [outs, setOuts] = useState<Record<number, string>>({});
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocal();
 
   const rawG = colors.find((c) => String(c.id) === colorId)?.rawG ?? 0;
   const inputG = kgToG(input);

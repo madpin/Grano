@@ -32,12 +32,12 @@ export function fmtInt(n: number): string {
 export function fmtDate(d: Date | string | null | undefined): string {
   if (!d) return "—";
   const date = typeof d === "string" ? new Date(d.length === 10 ? `${d}T12:00:00` : d) : d;
-  return date.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  return date.toLocaleDateString("pt-BR", { timeZone: APP_TIMEZONE });
 }
 
 export function fmtDateTime(d: Date | string | null | undefined): string {
   if (!d) return "—";
-  return new Date(d).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
+  return new Date(d).toLocaleString("pt-BR", { timeZone: APP_TIMEZONE, dateStyle: "short", timeStyle: "short" });
 }
 
 /** Parses "12,5" / "12.5" as a decimal number. Returns NaN if invalid. */
@@ -63,4 +63,12 @@ export function pctToBp(input: unknown): number {
 
 export function bpToPctInput(bp: number): string {
   return String(bp / 100).replace(".", ",");
+}
+
+/** Timezone used for "today" defaults and date display (factory local time). */
+export const APP_TIMEZONE = process.env.NEXT_PUBLIC_APP_TIMEZONE || "America/Sao_Paulo";
+
+/** Today's date (YYYY-MM-DD) in the factory's timezone — same result on server and client. */
+export function todayLocal(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }

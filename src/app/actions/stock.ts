@@ -1,11 +1,11 @@
 "use server";
 
 import { db } from "@/db";
-import { kgToG } from "@/lib/format";
+import { kgToG, todayLocal } from "@/lib/format";
 import { int, runAction, str } from "@/server/action";
 import { adjustStock, deleteIntake, DomainError, recordGrinding, recordIntake } from "@/server/stock";
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = todayLocal;
 
 export async function createIntake(fd: FormData) {
   return runAction(async (user) => {

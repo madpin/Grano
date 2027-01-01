@@ -1,0 +1,4 @@
+.env*.local
+.env
+.next-build
+node_modules

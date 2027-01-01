@@ -5,7 +5,7 @@ import { Trash2 } from "lucide-react";
 import { db } from "@/db";
 import { ActionForm } from "@/components/action-form";
 import { Alert, Button, Card, CardHeader, ColorDot, EmptyState, Field, Input, PageHeader, PageSkeleton, Select, Table, Td, Th } from "@/components/ui";
-import { fmtDate, fmtKg } from "@/lib/format";
+import { fmtDate, fmtKg, todayLocal } from "@/lib/format";
 import { makeLookup } from "@/lib/lookup";
 import { requireUser } from "@/lib/session";
 import { createIntake, removeIntake } from "@/app/actions/stock";
@@ -34,7 +34,7 @@ async function Content() {
   const L = makeLookup(catalog);
   const activeSuppliers = catalog.suppliers.filter((s) => s.active);
   const activeColors = catalog.colors.filter((c) => c.active);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocal();
 
   return (
     <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
