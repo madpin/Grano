@@ -3,10 +3,15 @@ import { Pool } from "pg";
 import { attachDatabasePool } from "@vercel/functions";
 import * as schema from "./schema";
 
+/** pg treats sslmode=require as verify-full today; say so explicitly to keep that behavior and silence the warning. */
+export function normalizeSsl(url: string | undefined) {
+  return url?.replace(/sslmode=(require|prefer|verify-ca)\b/, "sslmode=verify-full");
+}
+
 const globalForDb = globalThis as unknown as { pgPool?: Pool };
 
 function createPool() {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = normalizeSsl(process.env.DATABASE_URL);
   if (!connectionString) throw new Error("DATABASE_URL não configurada.");
   const pool = new Pool({ connectionString, max: 5, idleTimeoutMillis: 10_000 });
   // On Vercel Fluid compute, close idle clients before the instance suspends.

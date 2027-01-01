@@ -7,7 +7,8 @@ config({ path: ".env.local" });
 config();
 
 async function main() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  const url = process.env.DATABASE_URL?.replace(/sslmode=(require|prefer|verify-ca)\b/, "sslmode=verify-full");
+  const pool = new Pool({ connectionString: url });
   await migrate(drizzle(pool), { migrationsFolder: "./drizzle" });
   await pool.end();
   console.log("Migrações aplicadas.");
